@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#10264f">
+<title>Calendario ACA San José</title>
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --navy:#10264f; --deep:#0a1a39; --gold:#f0b323; --cream:#f8f4ea; --ink:#15233f; --soft:#5a6377; --line:#e2dac8;
+  --aspis:#f0b323; --prejus:#f7d57a; --juves:#c8283f; --mayores:#8e1b30; --aj:#2e6fbf; --aj2:#8cc8f0;
+  --sj:#ffffff; --nave:#1f7a4d; --dio:#b9d8c4;
+  --side:max(5vw,18px); --head:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.45 Barlow,system-ui,Arial,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+[hidden]{display:none!important}
+
+/* Portada */
+.hero{background:var(--navy);color:#fff;display:flex;flex-direction:column;min-height:min(100svh,820px)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px var(--side) 10px}
+.top img{height:52px;display:block}
+.top nav{display:flex;gap:22px;font-weight:600}
+.top a{color:#fff;text-decoration:none;padding:10px 0;border-bottom:2px solid transparent}
+.top a:hover{border-color:var(--gold)}
+
+.chips{display:flex;gap:8px;overflow-x:auto;padding:8px var(--side);scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;min-height:44px;padding:0 16px;border-radius:99px;font-weight:600;background:#ffffff17;color:#fff;display:flex;align-items:center;gap:8px}
+.chips button::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
+.chips button:hover{background:#ffffff2b}
+.chips button[aria-pressed=true]{background:#fff;color:var(--navy)}
+.chips button[aria-pressed=true]::before{box-shadow:0 0 0 1px #10264f55}
+.chips .all::before{display:none}
+
+.stage{flex:1;display:grid;grid-template-columns:minmax(230px,3fr) minmax(0,5fr) minmax(200px,3fr);gap:0 clamp(24px,4vw,64px);padding:clamp(20px,3vw,40px) var(--side) 0}
+.when{align-self:center;padding-bottom:36px}
+.when .rel{color:var(--gold);font:700 clamp(26px,2.6vw,34px)/1.05 var(--head)}
+.when h1{font:800 clamp(40px,4.4vw,60px)/.95 var(--head);text-transform:uppercase}
+.when h1 b{display:block;font-size:clamp(150px,18vw,250px);line-height:.8;margin:14px 0 12px -.03em;font-weight:800;letter-spacing:-.03em}
+.when .tema{margin-top:14px;color:#cfdcf2;max-width:24ch}
+.move{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap}
+.move button{min-height:46px;min-width:46px;border-radius:99px;background:#ffffff17;font-weight:600;display:grid;place-items:center}
+.move button:hover:not(:disabled){background:#ffffff30}
+.move button:disabled{opacity:.3;cursor:default}
+.move svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.move .back{background:var(--gold);color:var(--navy);padding:0 18px}
+.move .back:hover{background:#ffc94a!important}
+
+.acts{align-self:center;padding-bottom:36px;list-style:none;margin:0;padding-left:0}
+.acts li{padding:15px 0;border-top:1px solid #ffffff26}
+.acts li:first-child{border-top:0}
+.acts p{font:700 clamp(27px,2.7vw,38px)/1.08 var(--head);white-space:pre-line;overflow-wrap:anywhere;text-wrap:balance}
+.acts .rut p{font-size:24px;font-weight:600}
+.acts a{color:inherit;text-decoration-color:var(--gold);text-underline-offset:4px}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.tag{background:var(--c);color:var(--t);border-radius:5px;padding:1px 8px;font-size:14px;font-weight:600}
+.none p{font-size:clamp(28px,3vw,40px)}
+.none span{display:block;margin-top:10px;color:#cfdcf2;font-size:17px}
+.church{align-self:end;justify-self:end;display:block;height:min(58vh,520px);max-width:100%;object-fit:contain;object-position:bottom right}
+
+/* Línea de los cuatro colores: es el piso de la parroquia y la regla del año */
+.four{height:8px;background:linear-gradient(90deg,var(--aj) 25%,var(--juves) 0 50%,var(--nave) 0 75%,var(--gold) 0)}
+.strip{background:var(--deep);display:flex;gap:26px;overflow-x:auto;padding:14px var(--side) 16px;scrollbar-width:thin;scrollbar-color:#ffffff40 transparent;position:relative}
+.strip div{flex:none}
+.strip h3{font:600 17px/1 var(--head);color:#a9bddf;margin:0 0 6px 10px}
+.strip button{width:44px;height:44px;border-radius:10px;font:700 22px/1 var(--head);color:#fff}
+.strip button:hover{background:#ffffff1f}
+.strip .past{color:#8fa3c6}
+.strip .now{box-shadow:inset 0 0 0 2px var(--gold)}
+.strip [aria-current]{background:var(--gold)!important;color:var(--navy)}
+
+/* Año */
+.year{padding:clamp(40px,6vw,80px) var(--side)}
+.yhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px;margin-bottom:20px}
+h2{font:800 clamp(42px,5vw,64px)/.95 var(--head);text-transform:uppercase;color:var(--navy)}
+.yhead input{width:min(100%,320px);min-height:48px;border:2px solid var(--navy);border-radius:99px;background:#fff;padding:0 20px;font-size:16px}
+.month{display:grid;grid-template-columns:minmax(190px,1fr) 4fr;gap:0 32px;border-top:3px solid var(--navy);padding:20px 0 34px}
+.month header{position:sticky;top:16px;align-self:start}
+.month h3{font:800 38px/1 var(--head);text-transform:uppercase;color:var(--navy)}
+.month header p{color:var(--soft);margin-top:6px;max-width:22ch}
+.day{display:grid;grid-template-columns:64px 1fr;gap:16px;width:100%;text-align:left;padding:12px;border-radius:12px;align-items:start}
+.day+.day{margin-top:2px}
+.day:hover{background:#efe7d4}
+.day>b{font:800 44px/.9 var(--head);color:var(--navy);text-align:center}
+.day.past>b{color:#8d95a6}
+.day.next{background:var(--navy);color:#fff}
+.day.next>b{color:var(--gold)}
+.evs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px 24px}
+.ev{display:block}
+.ev>span:last-child{display:block;font-weight:600;white-space:pre-line;overflow-wrap:anywhere;line-height:1.3}
+.ev.rut>span:last-child{font-weight:400}
+.ev .tags{margin-bottom:4px;gap:4px}
+.ev .tag{font-size:13px;padding:0 6px}
+.year .tag.w,.hor .tag.w{box-shadow:inset 0 0 0 1px var(--navy)}
+.nil{color:var(--soft)}.next .nil{color:#cfdcf2}
+
+/* Horarios */
+.hor{background:var(--navy);color:#fff;padding:clamp(40px,6vw,80px) var(--side)}
+.hor h2{color:#fff}
+.hor>p{color:#cfdcf2;font-size:18px;margin:10px 0 24px}
+.grid{display:grid;gap:4px}
+.grid time{font:600 20px/1 var(--head);color:#a9bddf;padding-top:4px;font-variant-numeric:tabular-nums}
+.grid div{background:var(--c);color:var(--t);border-radius:8px;padding:10px 12px;font:700 clamp(18px,2.4vw,26px)/1.05 var(--head);overflow-wrap:anywhere}
+footer{background:var(--deep);color:#a9bddf;padding:26px var(--side);font-size:15px}
+
+@media(min-width:1001px){.chips{flex-wrap:wrap}.chips button{padding:0 13px}}
+@media(max-width:1000px){
+  .hero{min-height:0}
+  .stage{grid-template-columns:minmax(0,1fr) auto;gap:0 12px}
+  .when{padding-bottom:22px}
+  .when h1 b{font-size:clamp(120px,34vw,220px)}
+  .when h1{font-size:clamp(34px,9vw,54px)}
+  .church{grid-column:2;grid-row:1;height:clamp(230px,62vw,430px);max-width:38vw}
+  .acts{grid-column:1/-1;margin:0 calc(var(--side)*-1);padding:8px var(--side) 22px;background:var(--deep)}
+}
+@media(max-width:700px){
+  .top img{height:42px}.top nav{gap:16px}
+  .month{grid-template-columns:1fr}
+  .month header{position:static;margin-bottom:8px}
+  .month header p{max-width:none}
+  .day{grid-template-columns:44px 1fr;gap:12px;padding:12px 8px}
+  .day>b{font-size:38px}
+  .grid div{padding:8px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.chips,.strip,.move,.top nav,.yhead input,.church{display:none}.hero{min-height:0}.day{break-inside:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<section class="hero" id="inicio">
+  <div class="top">
+    <img src="logo-blanco.png" alt="ACA, somos misión">
+    <nav><a href="#anio">Año completo</a><a href="#horarios">Horarios</a></nav>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Filtrar por rama"></div>
+  <div class="stage">
+    <div class="when">
+      <p class="rel" id="rel"></p>
+      <h1 id="fecha" aria-live="polite"></h1>
+      <p class="tema" id="tema"></p>
+      <div class="move">
+        <button id="prev" aria-label="Sábado anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button id="fwd" aria-label="Sábado siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+        <button id="back" class="back" hidden></button>
+      </div>
+    </div>
+    <ul class="acts" id="acts"><li class="none"><p>Cargando actividades…</p></li></ul>
+    <img class="church" src="parroquia.webp" alt="Fachada de la Parroquia San José">
+  </div>
+  <div class="four"></div>
+  <div class="strip" id="strip" aria-label="Sábados del año"></div>
+</section>
+<section class="year" id="anio">
+  <div class="yhead"><h2 id="ytitle">El año completo</h2><input id="q" type="search" placeholder="Buscar, por ejemplo Luján" aria-label="Buscar actividades"></div>
+  <div id="months"></div>
+</section>
+<section class="hor" id="horarios" hidden><h2>Horarios</h2><p id="htitle"></p><div class="grid" id="hgrid"></div></section>
+<footer>Acción Católica · Parroquia San José · Villa Domínico</footer>
+<script src="jszip.min.js"></script>
+<script>
+"use strict";
+// Para otro año: cambiar el ID. La planilla tiene que ser visible para "cualquiera con el enlace".
+const SHEET_ID = "1nBEeg0NweE7ChRkkbdu_Oaw6jmpc0bTDl8xWUAZRj3c";
+const MESES = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split(" ");
+const DAY = 864e5;
+// Color por rama: [nombre normalizado, fondo, texto]. Lo que no matchea va en gris.
+const RAMAS = [
+  [/^aspis/, "--aspis", "#10264f"], [/^prejus/, "--prejus", "#10264f"], [/^juves/, "--juves", "#fff"],
+  [/^mayores/, "--mayores", "#fff"], [/^adultos jovenes( 1)?$/, "--aj", "#fff"], [/^adultos/, "--aj2", "#10264f"],
+  [/san jose/, "--sj", "#10264f"], [/lanave/, "--nave", "#fff"], [/diocesis/, "--dio", "#10264f"]
+];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm = s => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const colNum = l => [...l].reduce((n, c) => n * 26 + c.charCodeAt(0) - 64, 0);
+const ref = r => { const m = /^([A-Z]+)(\d+)$/.exec(r); return [+m[2], colNum(m[1])]; };
+const tags = (el, t) => [...el.getElementsByTagName(t)];
+
+/* ---------- Lectura del .xlsx (conserva las celdas combinadas) ---------- */
+async function loadBook() {
+  const res = await fetch(`https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=xlsx&t=${Date.now()}`);
+  if (!res.ok) throw new Error(res.status);
+  const zip = await JSZip.loadAsync(await res.arrayBuffer());
+  const xml = async p => zip.file(p) && new DOMParser().parseFromString(await zip.file(p).async("string"), "application/xml");
+
+  const shared = await xml("xl/sharedStrings.xml");
+  const strings = shared ? tags(shared, "si").map(si => tags(si, "t").map(t => t.textContent).join("")) : [];
+  const wb = await xml("xl/workbook.xml");
+  const wbRels = await xml("xl/_rels/workbook.xml.rels");
+  const target = Object.fromEntries(tags(wbRels, "Relationship").map(r => [r.getAttribute("Id"), r.getAttribute("Target")]));
+
+  const book = {};
+  for (const s of tags(wb, "sheet")) {
+    const file = target[s.getAttribute("r:id")].replace(/^\/?(xl\/)?/, "");
+    const doc = await xml("xl/" + file);
+    const cells = new Map(), anchor = new Map(), links = new Map();
+    let rows = 0, cols = 0;
+    for (const c of tags(doc, "c")) {
+      const [r, k] = ref(c.getAttribute("r"));
+      const type = c.getAttribute("t");
+      const v = tags(c, "v")[0]?.textContent;
+      const val = type === "s" ? strings[+v] : type === "inlineStr" ? c.textContent
+                : type === "str" ? v : v !== undefined ? +v : "";
+      if (val === "" || val === undefined) continue;
+      cells.set(r + ":" + k, val);
+      rows = Math.max(rows, r); cols = Math.max(cols, k);
+    }
+    for (const m of tags(doc, "mergeCell")) {
+      const [a, b] = m.getAttribute("ref").split(":").map(ref);
+      for (let r = a[0]; r <= b[0]; r++)
+        for (let k = a[1]; k <= b[1]; k++) anchor.set(r + ":" + k, a[0] + ":" + a[1]);
+    }
+    const rels = await xml("xl/" + file.replace(/([^/]+)$/, "_rels/$1.rels"));
+    if (rels) {
+      const url = Object.fromEntries(tags(rels, "Relationship").map(r => [r.getAttribute("Id"), r.getAttribute("Target")]));
+      for (const h of tags(doc, "hyperlink")) {
+        const u = url[h.getAttribute("r:id")];
+        if (/^https?:\/\//i.test(u || "")) links.set(ref(h.getAttribute("ref").split(":")[0]).join(":"), u);
+      }
+    }
+    const at = (r, k) => anchor.get(r + ":" + k) || r + ":" + k;
+    book[s.getAttribute("name")] = {
+      rows, cols, links, at,
+      get: (r, k) => String(cells.get(at(r, k)) ?? "").trim(),
+      raw: (r, k) => cells.get(at(r, k))
+    };
+  }
+  return book;
+}
+
+/* ---------- Calendario ---------- */
+function colorOf(name) {
+  const r = RAMAS.find(x => x[0].test(norm(name)));
+  return r ? `--c:var(${r[1]});--t:${r[2]}` : "--c:#d9dfeb;--t:#10264f";
+}
+const pretty = s => s === s.toUpperCase() ? s.toLowerCase().replace(/(^|[\s+])\S/g, c => c.toUpperCase()).replace(/\bAca\b/g, "ACA").replace("Lanave", "LANAVE") : s;
+
+function parse(sh) {
+  let head, dateCol;
+  for (let r = 1; r <= sh.rows && !head; r++)
+    for (let k = 1; k <= sh.cols; k++)
+      if (norm(sh.get(r, k)) === "sabado") { head = r; dateCol = k; break; }
+  if (!head) throw new Error("No encuentro el encabezado SÁBADO");
+
+  // Columnas con el mismo encabezado combinado (ej. Mayores) se tratan como una.
+  const groups = [], seen = new Map();
+  for (let k = dateCol + 1; k <= sh.cols; k++) {
+    const name = pretty(sh.get(head, k)), a = sh.at(head, k);
+    if (!name) continue;
+    if (seen.has(a)) seen.get(a).cols.push(k);
+    else { const g = { name, cols: [k] }; seen.set(a, g); groups.push(g); }
+  }
+  // Dos grupos con el mismo nombre se numeran para poder distinguirlos.
+  const total = {}, n = {};
+  groups.forEach(g => total[g.name] = (total[g.name] || 0) + 1);
+  groups.forEach(g => { const b = g.name; if (total[b] > 1) g.name = b + " " + (n[b] = (n[b] || 0) + 1); });
+
+  const days = [];
+  for (let r = head + 1; r <= sh.rows; r++) {
+    const serial = sh.raw(r, dateCol);
+    if (typeof serial !== "number") continue;
+    // Una misma actividad en varias ramas se muestra una sola vez.
+    const evs = new Map();
+    groups.forEach((g, i) => {
+      const k = g.cols.find(c => sh.get(r, c));
+      if (!k) return;
+      let text = sh.get(r, k);
+      if (/^-+$/.test(text)) return;
+      if (/^\?+$/.test(text)) text = "A definir";
+      const key = norm(text), link = sh.links.get(sh.at(r, k));
+      if (!evs.has(key)) evs.set(key, { text, link, g: [], rut: /^reunion( \d+)?$/.test(key) });
+      const e = evs.get(key);
+      e.g.push(i); e.link ||= link;
+    });
+    // Primero lo especial, después las reuniones de siempre.
+    days.push({ t: Math.round(serial - 25569) * DAY, tema: sh.get(r, dateCol - 1), evs: [...evs.values()].sort((a, b) => a.rut - b.rut) });
+  }
+  return { groups, days: days.sort((a, b) => a.t - b.t) };
+}
+
+/* ---------- Estado ---------- */
+const now = new Date();
+const TODAY = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+const SAT = TODAY + (6 - now.getDay()) * DAY;   // hoy si es sábado; si no, el próximo
+let data, cur = -1, home = -1, query = "";
+let on = new Set();
+const D = t => new Date(t);
+
+function tagsHtml(e) {
+  if (e.g.length === data.groups.length) return `<span class="tag" style="--c:var(--gold);--t:#10264f">Todos</span>`;
+  return e.g.map(i => {
+    const n = data.groups[i].name;
+    return `<span class="tag${/san jose/.test(norm(n)) ? " w" : ""}" style="${colorOf(n)}">${esc(n)}</span>`;
+  }).join("");
+}
+const visible = d => d.evs.filter(e => !on.size || e.g.some(i => on.has(i)));
+
+function paintDate(t, tema) {
+  const d = D(t), w = Math.round((t - SAT) / (7 * DAY));
+  $("rel").textContent = t === TODAY ? "Hoy es sábado" : w === 0 ? "Este sábado" : w === 1 ? "El sábado siguiente" : w === -1 ? "El sábado pasado"
+    : w > 0 ? `Sábado, en ${w} semanas` : `Sábado, hace ${-w} semanas`;
+  $("fecha").innerHTML = `<b>${d.getUTCDate()}</b>de ${MESES[d.getUTCMonth()]}`;
+  $("tema").textContent = tema || "";
+}
+
+function paintHero() {
+  const d = data.days[cur], evs = visible(d);
+  paintDate(d.t, d.tema);
+  $("acts").innerHTML = evs.map(e => `<li class="${e.rut ? "rut" : ""}"><div class="tags">${tagsHtml(e)}</div><p>${
+    e.link ? `<a href="${esc(e.link)}" target="_blank" rel="noopener">${esc(e.text)}</a>` : esc(e.text)}</p></li>`).join("")
+    || `<li class="none"><p>${d.evs.length ? "Nada para lo que elegiste" : "Todavía no hay nada cargado"}</p><span>${
+      d.evs.length ? "Ese sábado hay actividades de otras ramas." : "Cuando se complete la planilla, aparece acá."}</span></li>`;
+  $("prev").disabled = cur === 0;
+  $("fwd").disabled = cur === data.days.length - 1;
+  $("back").hidden = cur === home;
+  $("strip").querySelectorAll("button").forEach(b => {
+    if (+b.dataset.i === cur) {
+      b.setAttribute("aria-current", "date");
+      const s = $("strip");
+      s.scrollLeft += b.getBoundingClientRect().left - s.getBoundingClientRect().left - s.clientWidth / 2 + 22;
+    } else b.removeAttribute("aria-current");
+  });
+}
+
+function byMonth(list) {
+  const m = new Map();
+  list.forEach(x => { const d = D(x.d.t), k = d.getUTCFullYear() * 12 + d.getUTCMonth(); m.has(k) ? m.get(k).push(x) : m.set(k, [x]); });
+  return [...m];
+}
+
+function paintStrip() {
+  $("strip").innerHTML = byMonth(data.days.map((d, i) => ({ d, i }))).map(([k, l]) => `<div><h3>${MESES[k % 12]}</h3>${l.map(({ d, i }) =>
+    `<button data-i="${i}" class="${d.t < TODAY ? "past" : ""}${i === home ? " now" : ""}" aria-label="Sábado ${D(d.t).getUTCDate()} de ${MESES[k % 12]}">${D(d.t).getUTCDate()}</button>`).join("")}</div>`).join("");
+}
+
+function paintYear() {
+  const list = data.days.map((d, i) => ({ d, i, evs: visible(d).filter(e => !query || norm(e.text).includes(query)) }))
+    .filter(x => x.evs.length || (!query && !on.size));
+  $("months").innerHTML = byMonth(list).map(([k, l]) => `<section class="month"><header><h3>${MESES[k % 12]}</h3><p>${esc(l[0].d.tema)}</p></header><div>${
+    l.map(({ d, i, evs }) => `<button class="day${i === home ? " next" : d.t < TODAY ? " past" : ""}" data-i="${i}"><b>${D(d.t).getUTCDate()}</b><span class="evs">${
+      evs.map(e => `<span class="ev${e.rut ? " rut" : ""}"><span class="tags">${tagsHtml(e)}</span><span>${esc(e.text)}</span></span>`).join("")
+      || `<span class="nil">Todavía no hay nada cargado</span>`}</span></button>`).join("")}</div></section>`).join("")
+    || `<p class="nil">No encontré actividades con esa búsqueda.</p>`;
+}
+
+function go(i) { if (i >= 0 && i < data.days.length) { cur = i; paintHero(); } }
+
+function paintChips() {
+  $("chips").innerHTML = `<button class="all" data-g="all" aria-pressed="${!on.size}">Todas</button>` + data.groups.map((g, i) =>
+    `<button data-g="${i}" aria-pressed="${on.has(i)}" style="${colorOf(g.name)}">${esc(g.name)}</button>`).join("");
+}
+
+function paintHours(sh) {
+  if (!sh) return;
+  let title = "";
+  const rows = [];
+  for (let r = 1; r <= sh.rows; r++) {
+    const v = sh.raw(r, 2);
+    if (typeof v === "number") rows.push({ r, m: Math.round(v * 1440) });
+    else for (let k = 1; k <= sh.cols; k++) title ||= sh.get(r, k);
+  }
+  const used = x => { for (let k = 3; k <= sh.cols; k++) if (sh.get(x.r, k)) return true; };
+  while (rows.length && !used(rows[0])) rows.shift();
+  while (rows.length && !used(rows[rows.length - 1])) rows.pop();
+  if (!rows.length) return;
+  const done = new Set(), first = rows[0].r;
+  let html = "";
+  rows.forEach(({ r, m }) => {
+    html += `<time style="grid-row:${r - first + 1};grid-column:1">${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}</time>`;
+    for (let k = 3; k <= sh.cols; k++) {
+      const id = sh.at(r, k), v = sh.get(r, k);
+      if (!v || done.has(id)) continue;
+      done.add(id);
+      let w = 1, h = 1;
+      while (k + w <= sh.cols && sh.at(r, k + w) === id) w++;
+      while (r + h <= sh.rows && sh.at(r + h, k) === id) h++;
+      const c = /misa/i.test(v) ? "--c:#fff;--t:#10264f" : colorOf(v);
+      html += `<div style="grid-row:${r - first + 1}/span ${h};grid-column:${k - 1}/span ${w};${c}">${esc(pretty(v).replace("+", " + "))}</div>`;
+    }
+  });
+  $("hgrid").style.cssText = `grid-template-columns:56px repeat(${sh.cols - 2},minmax(0,1fr));grid-auto-rows:minmax(44px,auto)`;
+  $("hgrid").innerHTML = html;
+  $("htitle").textContent = title;
+  $("horarios").hidden = false;
+}
+
+/* ---------- Eventos ---------- */
+$("chips").addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  const g = b.dataset.g;
+  if (g === "all") on.clear(); else on.has(+g) ? on.delete(+g) : on.add(+g);
+  $("chips").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x.dataset.g === "all" ? !on.size : on.has(+x.dataset.g)));
+  try { localStorage.ramas = JSON.stringify([...on].map(i => data.groups[i].name)); } catch {}
+  paintHero(); paintYear();
+});
+$("strip").addEventListener("click", e => { const b = e.target.closest("button"); if (b) go(+b.dataset.i); });
+$("months").addEventListener("click", e => {
+  const b = e.target.closest(".day");
+  if (b) { go(+b.dataset.i); $("inicio").scrollIntoView(); }
+});
+$("prev").onclick = () => go(cur - 1);
+$("fwd").onclick = () => go(cur + 1);
+$("back").onclick = () => go(home);
+$("q").addEventListener("input", e => { if (data) { query = norm(e.target.value.trim()); paintYear(); } });
+addEventListener("keydown", e => {
+  if (!data || e.target.tagName === "INPUT" || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === "ArrowLeft") go(cur - 1);
+  if (e.key === "ArrowRight") go(cur + 1);
+});
+
+// Al entrar siempre arranca arriba, en el sábado que corresponde, aunque el navegador recuerde otra posición.
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+$("prev").disabled = $("fwd").disabled = true;
+paintDate(SAT);
+
+loadBook().then(book => {
+  data = parse(book.Calendario);
+  if (!data.days.length) throw new Error("Calendario vacío");
+  home = data.days.findIndex(d => d.t >= SAT);
+  if (home < 0) home = data.days.length - 1;   // la planilla terminó: queda en el último sábado
+  $("back").textContent = data.days[home].t === TODAY ? "Volver a hoy" : data.days[home].t < TODAY ? "Volver al último sábado" : "Volver al próximo sábado";
+  try { const saved = JSON.parse(localStorage.ramas || "[]"); on = new Set(data.groups.flatMap((g, i) => saved.includes(g.name) ? [i] : [])); } catch {}
+  $("ytitle").textContent = "Todo el " + D(data.days[0].t).getUTCFullYear();
+  paintChips(); paintStrip(); paintYear(); paintHours(book.Horarios);
+  go(home);
+}).catch(e => {
+  console.error(e);
+  $("acts").innerHTML = `<li class="none"><p>No se pudo cargar el calendario</p><span>Revisá la conexión y recargá la página.</span></li>`;
+});
+</script>
+</body>
+</html>

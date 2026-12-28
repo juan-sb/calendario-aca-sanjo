@@ -62,6 +62,8 @@ h1,h2,h3,p{margin:0}
 .acts li{padding:15px 0;border-top:1px solid #ffffff26}
 .acts li:first-child{border-top:0}
 .acts p{font:700 clamp(27px,2.7vw,38px)/1.08 var(--head);white-space:pre-line;overflow-wrap:anywhere;text-wrap:balance}
+.acts .rut{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:9px 0}
+.acts .rut .tags{margin:0}
 .acts .rut p{font-size:24px;font-weight:600}
 .acts a{color:inherit;text-decoration-color:var(--gold);text-underline-offset:4px}
 .tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
@@ -171,7 +173,8 @@ footer{background:var(--deep);color:#a9bddf;padding:26px var(--side);font-size:1
 <script src="jszip.min.js"></script>
 <script>
 "use strict";
-// Para otro año: cambiar el ID. La planilla tiene que ser visible para "cualquiera con el enlace".
+// Todos los años van en la misma planilla, uno abajo del otro: la página muestra solo el año en curso.
+// La planilla tiene que ser visible para "cualquiera con el enlace".
 const SHEET_ID = "1nBEeg0NweE7ChRkkbdu_Oaw6jmpc0bTDl8xWUAZRj3c";
 const MESES = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split(" ");
 const DAY = 864e5;
@@ -272,23 +275,34 @@ function parse(sh) {
   for (let r = head + 1; r <= sh.rows; r++) {
     const serial = sh.raw(r, dateCol);
     if (typeof serial !== "number") continue;
-    // Una misma actividad en varias ramas se muestra una sola vez.
+    // Cada renglón de una celda es una actividad. Si se repite en varias ramas se muestra una sola vez,
+    // salvo las reuniones de siempre: cada rama tiene la suya, y es compartida solo si la celda está combinada.
     const evs = new Map();
     groups.forEach((g, i) => {
       const k = g.cols.find(c => sh.get(r, c));
       if (!k) return;
-      let text = sh.get(r, k);
-      if (/^-+$/.test(text)) return;
-      if (/^\?+$/.test(text)) text = "A definir";
-      const key = norm(text), link = sh.links.get(sh.at(r, k));
-      if (!evs.has(key)) evs.set(key, { text, link, g: [], rut: /^reunion( \d+)?$/.test(key) });
-      const e = evs.get(key);
-      e.g.push(i); e.link ||= link;
+      const link = sh.links.get(sh.at(r, k));
+      // "Título:" seguido de otro renglón es una sola actividad.
+      for (let text of sh.get(r, k).replace(/:\s*\n\s*/g, ": ").split("\n")) {
+        text = text.trim();
+        if (!text || /^-+$/.test(text)) continue;
+        if (/^\?+$/.test(text)) text = "A definir";
+        const rut = /^reunion( \d+)?$/.test(norm(text));
+        const key = norm(text) + (rut ? "|" + sh.at(r, k) : "");
+        if (!evs.has(key)) evs.set(key, { text, link, g: [], rut });
+        const e = evs.get(key);
+        if (!e.g.includes(i)) e.g.push(i);
+        e.link ||= link;
+      }
     });
     // Primero lo especial, después las reuniones de siempre.
     days.push({ t: Math.round(serial - 25569) * DAY, tema: sh.get(r, dateCol - 1), evs: [...evs.values()].sort((a, b) => a.rut - b.rut) });
   }
-  return { groups, days: days.sort((a, b) => a.t - b.t) };
+  days.sort((a, b) => a.t - b.t);
+  // Solo el año en curso; si todavía no está en la planilla, el último que haya.
+  const year = d => new Date(d.t).getUTCFullYear();
+  const show = days.some(d => year(d) === now.getFullYear()) ? now.getFullYear() : days.length && year(days[days.length - 1]);
+  return { groups, days: days.filter(d => year(d) === show) };
 }
 
 /* ---------- Estado ---------- */
